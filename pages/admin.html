@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel da secretaria · Achei</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/style/style.css">
+    <!-- Protege a página: quem não fez login volta para o login -->
+    <script src="../assets/js/script.js"></script>
+    <script>exigirLogin();</script>
+</head>
+<body>
 
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span class="brand-name">Achei</span>
+            <span class="brand-sub">Painel da secretaria</span>
+        </a>
+        <span class="topbar-spacer"></span>
+        <div class="user-box">
+            <span id="usuario"></span>
+            <button type="button" class="btn btn-ghost" id="btn-sair">
+                <span data-icone="logout" data-tamanho="16"></span>
+                Sair
+            </button>
+        </div>
+    </header>
+
+    <main class="admin">
+        <div class="admin-head">
+            <div>
+                <h1>Itens cadastrados</h1>
+                <p id="resumo"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-novo">
+                <span data-icone="plus" data-tamanho="16"></span>
+                Novo item
+            </button>
+        </div>
+
+        <div class="panel">
+            <div class="panel-tools">
+                <div class="search">
+                    <span class="search-icon" data-icone="search"></span>
+                    <input id="busca" type="search" placeholder="Buscar por item ou local" aria-label="Buscar por item ou local" autocomplete="off">
+                </div>
+                <select id="filtro-tipo" aria-label="Filtrar por tipo">
+                    <option value="todos">Todos os tipos</option>
+                    <option value="Achado">Encontrados</option>
+                    <option value="Perdido">Perdidos</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Foto</th>
+                            <th scope="col">Item</th>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Local</th>
+                            <th scope="col">Data</th>
+                            <th scope="col"><span class="sr-only">Ações</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cadastro de item -->
+    <div class="modal" id="modal-cadastro" hidden>
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="cad-titulo">
+            <div class="dialog-head">
+                <h2 id="cad-titulo">Novo item</h2>
+                <button type="button" class="icon-btn" data-fechar aria-label="Fechar">
+                    <span data-icone="x"></span>
+                </button>
+            </div>
+
+            <form id="form-cadastro" class="dialog-form" novalidate>
+                <div class="field">
+                    <span class="label">Foto do item</span>
+                    <label class="photo-picker" id="area-foto">
+                        <input type="file" id="foto" class="sr-only" accept="image/*">
+                        <span class="photo-picker-text" id="foto-texto">
+                            <span data-icone="camera" data-tamanho="28"></span>
+                            <strong>Escolher foto</strong>
+                            <span>JPG ou PNG. A foto é opcional.</span>
+                        </span>
+                    </label>
+                    <button type="button" class="link-btn" id="remover-foto" hidden>Remover foto</button>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="nome">Nome do item</label>
+                        <input type="text" id="nome" placeholder="Ex.: Chaveiro com chave preta" maxlength="80" required>
+                    </div>
+                    <div class="field">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria" required></select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="local">Local</label>
+                        <input type="text" id="local" placeholder="Ex.: Quadra B" maxlength="80" required>
+                    </div>
+                    <div class="field">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="label">Tipo</span>
+                    <div class="choice-group">
+                        <label class="choice"><input type="radio" name="tipo" value="Achado" checked> Encontrado</label>
+                        <label class="choice"><input type="radio" name="tipo" value="Perdido"> Perdido por aluno</label>
+                    </div>
+                </div>
+
+                <div class="form-error" id="erro-cadastro" role="alert" hidden></div>
+
+                <div class="dialog-foot" style="padding-left:0;padding-right:0">
+                    <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Cadastrar item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Confirmação de exclusão -->
+    <div class="modal" id="modal-excluir" hidden>
+        <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="exc-titulo" aria-describedby="exc-texto">
+            <div class="dialog-head">
+                <h2 id="exc-titulo">Excluir item?</h2>
+            </div>
+            <div class="dialog-body">
+                <p id="exc-texto"></p>
+            </div>
+            <div class="dialog-foot">
+                <button type="button" class="btn btn-ghost" data-fechar data-autofocus>Cancelar</button>
+                <button type="button" class="btn btn-danger" id="confirmar-exclusao">Excluir item</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/admin.js"></script>
+</body>
+</html>
