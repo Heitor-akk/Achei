@@ -12,6 +12,8 @@ const SECRETARIA = {
   horario: "Segunda a sexta, das 8h às 21h"
 };
 
+const RAIZ = window.location.pathname.includes("/pages/") ? "../" : "";
+
 // Acesso de demonstração. Em um sistema real, o login é validado no servidor.
 const CREDENCIAIS = { email: "secretaria@faculdade.edu.br", senha: "123456" };
 
@@ -36,12 +38,12 @@ function formatarData(iso) {
 /* ---------- Armazenamento dos itens (localStorage) ---------- */
 function itensIniciais() {
   return [
-    { id: 1, nome: "Calculadora científica Casio", categoria: "Material Escolar", local: "Auditório principal", data: dataISO(2), tipo: "Achado", foto: "" },
-    { id: 2, nome: "Garrafa térmica preta", categoria: "Outros", local: "Quadra esportiva", data: dataISO(3), tipo: "Achado", foto: "" },
-    { id: 3, nome: "Mochila Dell cinza", categoria: "Outros", local: "Biblioteca, 1º andar", data: dataISO(5), tipo: "Perdido", foto: "" },
-    { id: 4, nome: "Carteirinha estudantil", categoria: "Documentos", local: "Restaurante universitário", data: dataISO(1), tipo: "Achado", foto: "" },
-    { id: 5, nome: "Fone Bluetooth JBL", categoria: "Eletrônicos", local: "Laboratório 3", data: dataISO(2), tipo: "Achado", foto: "" },
-    { id: 6, nome: "Notebook Lenovo com capa azul", categoria: "Eletrônicos", local: "Sala 204", data: dataISO(4), tipo: "Perdido", foto: "" }
+    { id: 1, nome: "Calculadora científica Casio", categoria: "Material Escolar", local: "Auditório principal", data: dataISO(2), tipo: "Achado", foto: "assets/img/calculadora_casio.jpg" },
+    { id: 2, nome: "Garrafa térmica preta", categoria: "Outros", local: "Quadra esportiva", data: dataISO(3), tipo: "Achado", foto: "assets/img/garrafa_termica.JPG" },
+    { id: 3, nome: "Mochila Dell cinza", categoria: "Outros", local: "Biblioteca, 1º andar", data: dataISO(5), tipo: "Perdido", foto: "assets/img/mochila_dell.png" },
+    { id: 4, nome: "Carteirinha estudantil", categoria: "Documentos", local: "Restaurante universitário", data: dataISO(1), tipo: "Achado", foto: "assets/img/carterinha_estudante.jpg" },
+    { id: 5, nome: "Fone Bluetooth JBL", categoria: "Eletrônicos", local: "Laboratório 3", data: dataISO(2), tipo: "Achado", foto: "assets/img/fone_jbl.jpg" },
+    { id: 6, nome: "Notebook Lenovo com capa azul", categoria: "Eletrônicos", local: "Sala 204", data: dataISO(4), tipo: "Perdido", foto: "assets/img/notebook_azul.jpg" }
   ];
 }
 
@@ -139,7 +141,11 @@ function iconeSvg(nome, tamanho = 18) {
 
 // Foto do item ou, se não houver, um ícone da categoria
 function miniaturaHtml(item, tamanhoIcone = 40) {
-  if (item.foto) return `<img src="${item.foto}" alt="Foto de ${escapeHtml(item.nome)}">`;
+  if (item.foto) {
+    // foto enviada pelo painel (data URL) ou caminho de arquivo
+    const src = item.foto.startsWith("data:") ? item.foto : RAIZ + item.foto;
+    return `<img src="${src}" alt="Foto de ${escapeHtml(item.nome)}">`;
+  }
   return `<span class="sem-foto">${iconeSvg(item.categoria, tamanhoIcone)}</span>`;
 }
 
