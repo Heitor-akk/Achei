@@ -43,7 +43,8 @@ function itensIniciais() {
     { id: 3, nome: "Mochila Dell cinza", categoria: "Outros", local: "Biblioteca, 1º andar", data: dataISO(5), tipo: "Perdido", foto: "assets/img/mochila_dell.png" },
     { id: 4, nome: "Carteirinha estudantil", categoria: "Documentos", local: "Restaurante universitário", data: dataISO(1), tipo: "Achado", foto: "assets/img/carterinha_estudante.jpg" },
     { id: 5, nome: "Fone Bluetooth JBL", categoria: "Eletrônicos", local: "Laboratório 3", data: dataISO(2), tipo: "Achado", foto: "assets/img/fone_jbl.jpg" },
-    { id: 6, nome: "Notebook Lenovo com capa azul", categoria: "Eletrônicos", local: "Sala 204", data: dataISO(4), tipo: "Perdido", foto: "assets/img/notebook_azul.jpg" }
+    { id: 6, nome: "Notebook Lenovo com capa azul", categoria: "Eletrônicos", local: "Sala 204", data: dataISO(4), tipo: "Perdido", foto: "assets/img/notebook_azul.jpg" },
+    { id: 7, nome: "Olhar da minha ex", categoria: "Outros", local: "Coração", data: dataISO(152), tipo: "Perdido", foto: "assets/img/olhar.png" }
   ];
 }
 
