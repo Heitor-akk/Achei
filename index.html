@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achei · Achados e Perdidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">A</span>
+            <span class="brand-name">Achei</span>
+            <span class="brand-sub">Achados e Perdidos</span>
+        </a>
+
+        <div class="search">
+            <span class="search-icon" data-icone="search"></span>
+            <input id="busca" type="search" placeholder="Buscar por item ou local" aria-label="Buscar por item ou local" autocomplete="off">
+        </div>
+
+        <a class="btn btn-ghost" href="login.html">
+            <span data-icone="lock" data-tamanho="16"></span>
+            Área da secretaria
+        </a>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h2>Categorias</h2>
+            <nav id="categorias" class="cat-list" aria-label="Categorias"></nav>
+
+            <div class="note">
+                <strong>Como funciona</strong>
+                Clique em um item para ver os detalhes e o contato da secretaria.
+            </div>
+        </aside>
+
+        <main>
+            <div class="toolbar">
+                <h1>Itens na secretaria</h1>
+                <div class="segmented" id="tipos" role="group" aria-label="Filtrar por tipo">
+                    <button type="button" data-valor="todos" aria-pressed="true">Todos</button>
+                    <button type="button" data-valor="Achado" aria-pressed="false">Encontrados</button>
+                    <button type="button" data-valor="Perdido" aria-pressed="false">Perdidos</button>
+                </div>
+            </div>
+            <p class="result-info" id="info-resultado" aria-live="polite"></p>
+
+            <div id="grade" class="grid"></div>
+        </main>
+    </div>
+
+    <!-- Detalhes do item -->
+    <div class="modal" id="modal-detalhes" hidden>
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="det-titulo">
+            <div class="dialog-head">
+                <h2 id="det-titulo"></h2>
+                <button type="button" class="icon-btn" data-fechar aria-label="Fechar">
+                    <span data-icone="x"></span>
+                </button>
+            </div>
+            <div class="dialog-media" id="det-foto"></div>
+            <div class="dialog-body">
+                <span class="badge" id="det-tipo"></span>
+                <dl class="details">
+                    <div><dt>Categoria</dt><dd id="det-categoria"></dd></div>
+                    <div><dt>Local</dt><dd id="det-local"></dd></div>
+                    <div><dt>Data</dt><dd id="det-data"></dd></div>
+                </dl>
+                <section class="contact">
+                    <h3 id="det-contato-titulo"></h3>
+                    <p id="det-orientacao"></p>
+                    <ul class="contact-list" id="det-contato"></ul>
+                </section>
+            </div>
+            <div class="dialog-foot">
+                <button type="button" class="btn btn-ghost" data-fechar>Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/publico.js"></script>
+</body>
+</html>
