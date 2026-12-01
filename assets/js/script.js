@@ -1,6 +1,3 @@
-/* =====================================================================
-   Achei · Achados e Perdidos — código compartilhado entre as páginas
-   ===================================================================== */
 
 /* ---------- Configuração (edite aqui) ---------- */
 const SECRETARIA = {
@@ -14,7 +11,6 @@ const SECRETARIA = {
 
 const RAIZ = window.location.pathname.includes("/pages/") ? "../" : "";
 
-// Acesso de demonstração. Em um sistema real, o login é validado no servidor.
 const CREDENCIAIS = { email: "secretaria@faculdade.edu.br", senha: "123456" };
 
 const CATEGORIAS = ["Eletrônicos", "Documentos", "Material Escolar", "Outros"];
@@ -68,7 +64,7 @@ function carregarItens() {
     const itens = JSON.parse(bruto);
     return Array.isArray(itens) ? itens : [];
   } catch (erro) {
-    // Navegador bloqueou o armazenamento: mostra os itens de exemplo (sem salvar)
+    
     return itensIniciais();
   }
 }
@@ -143,7 +139,7 @@ function iconeSvg(nome, tamanho = 18) {
 // Foto do item ou, se não houver, um ícone da categoria
 function miniaturaHtml(item, tamanhoIcone = 40) {
   if (item.foto) {
-    // foto enviada pelo painel (data URL) ou caminho de arquivo
+   
     const src = item.foto.startsWith("data:") ? item.foto : RAIZ + item.foto;
     return `<img src="${src}" alt="Foto de ${escapeHtml(item.nome)}">`;
   }
